@@ -87,7 +87,7 @@ def test_a_break_sent_twice_under_two_mob_names_is_one_break(loaded):
 
     sources = loaded.query("""SELECT f.file_name, s.is_winner FROM core.break_source s
                               JOIN raw.delivery_file f USING (file_sha256)
-                              WHERE s.break_id = %s ORDER BY f.file_name""", (row["break_id"],))
+                              WHERE s.break_id = %s ORDER BY s.is_winner""", (row["break_id"],))
     assert sources == [{"file_name": ALL_TIME.name, "is_winner": False},
                        {"file_name": AUG_SEP.name, "is_winner": True}]
 
