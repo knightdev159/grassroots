@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Not part of the submission: the assignment brief and the zip archives
+GRC_DPE_Take-Home_Virtual_Fence_Grazing_History.pdf
+grc_grazing_takehome.zip
+grc_grazing_submission.zip

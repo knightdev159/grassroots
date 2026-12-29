@@ -1,0 +1,2 @@
+# Partner deliveries are landed byte for byte (rows are keyed by the file hash): never convert line endings.
+data/** -text
