@@ -1,0 +1,31 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        # Same image and credentials as docker-compose.yml.
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: grc
+          POSTGRES_PASSWORD: grc_local_only
+          POSTGRES_DB: collars
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U grc -d collars"
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests (rules + the three real deliveries)
+        run: python -m pytest -q
+      - name: End-to-end run on the data pack
+        run: python -m pipeline run
