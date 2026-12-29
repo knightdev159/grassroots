@@ -99,7 +99,7 @@ Record fields: `time_in_utc`, `time_out_utc`, `head_count` (time-weighted mean, 
 - **Contract check before anything reaches PastureMap** ([pipeline/contract.py](pipeline/contract.py)). A delivery with a renamed column, a changed timestamp format, or a unit change is landed but marked `held`; downstream keeps the last good data. Unit changes are caught by comparing reported acres with polygon area and reported minutes with `end - start`.
 - **Load report** per run, printed and stored on `raw.load_run.report`.
 - **Rest days**: `SELECT * FROM mart.pasture_rest_days('2026-10-05 00:00+00')`. It follows the ground, not the pasture id, so both halves of Creek Trap inherit grazing from before the split.
-- **CI**: [.github/workflows/ci.yml](.github/workflows/ci.yml) runs the tests and an end-to-end load against PostGIS. Written but not yet run on GitHub.
+- **CI**: [.github/workflows/ci.yml](.github/workflows/ci.yml) runs the tests and an end-to-end load on every push, against the same `postgis/postgis:16-3.4` image as `docker-compose.yml`.
 
 ## Tests
 
@@ -140,6 +140,7 @@ How the result was checked:
 - Each data issue in the table was first found by independent profiling scripts in plain Python, then reproduced by the pipeline (same counts).
 - All 19 tests pass. Each main rule was also deliberately broken once (8 mutations) and the matching test failed each time.
 - It was run against PostgreSQL 16.11 with PostGIS 3.4.2 installed directly.
+- The tests and the end-to-end load also pass in GitHub Actions on the `postgis/postgis:16-3.4` image. The first CI run failed on one test that sorted file names in the database (the CI database sorts text differently); the test was fixed, the pipeline was not affected.
 
 What I verified myself:
 
